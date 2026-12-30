@@ -120,14 +120,21 @@ function StatusBadge({ status }: { status: ProductStatus }) {
         all: "All",
     };
 
-    const Icon = icons[status];
+    // `status` is typed as ProductStatus, but a document straight from Mongo
+    // can carry an unknown or missing value. Indexing with it returns
+    // `undefined`, and rendering `<undefined size={13} />` throws "Element
+    // type is invalid" — blanking the entire admin products page.
+    const key: ProductStatus =
+        status && status in labels ? status : "pending";
+
+    const Icon = icons[key];
 
     return (
         <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${styles[status]}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${styles[key]}`}
         >
             <Icon size={13} />
-            {labels[status]}
+            {labels[key]}
         </span>
     );
 }
@@ -544,8 +551,8 @@ export default function AdminProductsPage() {
                                 type="button"
                                 onClick={() => changeStatus(option.value)}
                                 className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${active
-                                        ? "border-[#59349A] bg-[#59349A] text-white shadow-md shadow-[#59349A]/15"
-                                        : "border-[#E8CFF0] bg-white text-[#77718B] hover:border-[#8F51EA]/50 hover:bg-[#F3EAFB] hover:text-[#59349A]"
+                                    ? "border-[#59349A] bg-[#59349A] text-white shadow-md shadow-[#59349A]/15"
+                                    : "border-[#E8CFF0] bg-white text-[#77718B] hover:border-[#8F51EA]/50 hover:bg-[#F3EAFB] hover:text-[#59349A]"
                                     }`}
                             >
                                 <Icon size={16} />

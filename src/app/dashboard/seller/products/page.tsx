@@ -47,8 +47,6 @@ interface Pagination {
     pageSize: number;
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
 export default function SellerProductsPage() {
     const [products, setProducts] = useState<SellerProduct[]>([]);
     const [loading, setLoading] = useState(true);
@@ -83,7 +81,7 @@ export default function SellerProductsPage() {
             }
 
             const response = await fetch(
-                `${API_URL}/api/sellers/my-products?${params.toString()}`,
+                `/api/backend/sellers/my-products?${params.toString()}`,
                 {
                     credentials: "include",
                     cache: "no-store",
@@ -96,9 +94,20 @@ export default function SellerProductsPage() {
                 throw new Error(result.message || "Failed to fetch products.");
             }
 
-            setProducts(result.data || []);
-            setPagination(result.pagination);
+            // Array.isArray, not `|| []`: a truthy non-array would survive
+            // and throw `.map is not a function` on the next render.
+            setProducts(Array.isArray(result.data) ? result.data : []);
 
+            // Defaults first, then whatever arrived: a missing OR partial
+            // `pagination` must not put `undefined` into fields that the
+            // stat cards below read unconditionally on every render.
+            setPagination({
+                totalProducts: 0,
+                currentPage: 1,
+                totalPages: 0,
+                pageSize: 10,
+                ...result.pagination,
+            });
         } catch (error) {
             console.error("Fetch seller products error:", error);
             toast.error(
@@ -121,7 +130,7 @@ export default function SellerProductsPage() {
             setDeleting(true);
 
             const response = await fetch(
-                `${API_URL}/api/sellers/my-products/${selectedProduct._id}`,
+                `/api/backend/sellers/my-products/${selectedProduct._id}`,
                 {
                     method: "DELETE",
                     credentials: "include",

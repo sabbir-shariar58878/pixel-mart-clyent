@@ -24,8 +24,6 @@ import {
 } from "@/components/dashboard";
 import { defer } from "@/lib/defer";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
 interface SellerReview {
     _id: string;
     reviewerName: string;
@@ -50,7 +48,7 @@ export default function SellerReviewsPage() {
             setError("");
 
             const response = await fetch(
-                `${API_URL}/api/reviews/seller-reviews`,
+                `/api/backend/reviews/seller-reviews`,
                 {
                     method: "GET",
                     credentials: "include",
@@ -64,7 +62,9 @@ export default function SellerReviewsPage() {
                 throw new Error(result.message || "Failed to load reviews.");
             }
 
-            setReviews(result.data || []);
+            // Array.isArray: a truthy non-array would reach `reviews.map()`
+            // and throw during render.
+            setReviews(Array.isArray(result.data) ? result.data : []);
         } catch (error) {
             const message =
                 error instanceof Error
@@ -87,8 +87,10 @@ export default function SellerReviewsPage() {
 
     const averageRating =
         totalReviews > 0
-            ? reviews.reduce((sum, review) => sum + review.rating, 0) /
-            totalReviews
+            ? reviews.reduce(
+                  (sum, review) => sum + (Number(review.rating) || 0),
+                  0
+              ) / totalReviews
             : 0;
 
     const ratingCounts = [5, 4, 3, 2, 1].map((rating) => ({
@@ -340,9 +342,8 @@ export default function SellerReviewsPage() {
                                                     )
                                                 )}
                                                 <span className="ml-1 text-sm font-bold text-[#401047]">
-                                                    {review.rating.toFixed(
-                                                        1
-                                                    )}
+                                                    {(Number(review.rating) ||
+                                                        0).toFixed(1)}
                                                 </span>
                                             </div>
                                         </div>

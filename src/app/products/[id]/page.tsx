@@ -252,9 +252,11 @@ export default function ProductDetailsPage() {
         typeof product.discountPrice === "number" &&
         product.discountPrice < product.price;
 
-    const displayPrice = hasDiscount
-        ? product.discountPrice!
-        : product.price;
+    // `price` may be missing or a string straight from the API; coercing it
+    // here keeps the `.toFixed(2)` calls below from throwing on render.
+    const displayPrice = Number(
+        hasDiscount ? product.discountPrice! : product.price
+    ) || 0;
 
     const discountPercentage = hasDiscount
         ? Math.round(
@@ -582,7 +584,7 @@ export default function ProductDetailsPage() {
 
                                     {hasDiscount && (
                                         <span className="text-lg text-[#A18BA5] line-through">
-                                            ${product.price.toFixed(2)}
+                                            ${(Number(product.price) || 0).toFixed(2)}
                                         </span>
                                     )}
                                 </div>
@@ -799,7 +801,7 @@ export default function ProductDetailsPage() {
 
                                 {product.sellerId && (
                                     <Link
-                                        href={`/ creators / ${product.sellerId} `}
+                                        href={`/creators/${product.sellerId}`}
                                         className="group/link inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E8CFF0] px-4 py-2 text-xs font-bold text-[#59349A] transition-all duration-300 hover:border-[#8F51EA] hover:bg-[#FDF5F3]"
                                     >
                                         View Profile

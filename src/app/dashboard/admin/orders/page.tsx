@@ -93,10 +93,17 @@ function formatAmount(amount?: number, currency?: string) {
     const value = Number(amount) || 0;
     const code = (currency || "USD").toUpperCase();
 
-    return `${value.toLocaleString("en-US", {
-        style: "currency",
-        currency: code === "USD" ? "USD" : code,
-    })}`;
+    try {
+        return value.toLocaleString("en-US", {
+            style: "currency",
+            currency: code,
+        });
+    } catch {
+        // Intl throws RangeError for anything that is not a valid ISO-4217
+        // code (e.g. "US$", "dollars"), and this runs during render — so a
+        // single odd currency would otherwise take the whole page down.
+        return `${value.toFixed(2)} ${code}`;
+    }
 }
 
 function StatusBadge({ status }: { status?: string }) {
@@ -278,8 +285,8 @@ export default function AdminOrdersPage() {
                                 type="button"
                                 onClick={() => changeStatus(option.value)}
                                 className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${active
-                                        ? "border-[#59349A] bg-[#59349A] text-white shadow-md shadow-[#59349A]/15"
-                                        : "border-[#E8CFF0] bg-white text-[#77718B] hover:border-[#8F51EA]/50 hover:bg-[#F3EAFB] hover:text-[#59349A]"
+                                    ? "border-[#59349A] bg-[#59349A] text-white shadow-md shadow-[#59349A]/15"
+                                    : "border-[#E8CFF0] bg-white text-[#77718B] hover:border-[#8F51EA]/50 hover:bg-[#F3EAFB] hover:text-[#59349A]"
                                     }`}
                             >
                                 {option.label}
@@ -343,7 +350,8 @@ export default function AdminOrdersPage() {
                                     <div className="min-w-0">
                                         <div className="flex flex-wrap items-center gap-3">
                                             <span className="font-mono text-sm font-bold text-[#59349A]">
-                                                #{order.orderId.slice(-10)}
+                                                #{(order.orderId ||
+                                                    "").slice(-10)}
                                             </span>
 
                                             <StatusBadge

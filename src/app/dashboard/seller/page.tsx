@@ -184,14 +184,12 @@ export default function SellerDashboard() {
             setLoading(true);
             setError("");
 
-            const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-
             const [response, statsResponse] = await Promise.all([
-                fetch(`${apiUrl}/api/sellers/overview`, {
+                fetch(`/api/backend/sellers/overview`, {
                     credentials: "include",
                     cache: "no-store",
                 }),
-                fetch(`${apiUrl}/api/sellers/monthly-stats`, {
+                fetch(`/api/backend/sellers/monthly-stats`, {
                     credentials: "include",
                     cache: "no-store",
                 }),
@@ -401,7 +399,9 @@ export default function SellerDashboard() {
                                 color: "#27866A",
                             },
                         ]}
-                        valueFormatter={(value) => `$${value.toFixed(2)}`}
+                        valueFormatter={(value) =>
+                            `$${(Number(value) || 0).toFixed(2)}`
+                        }
                         emptyLabel="No earnings recorded yet — make your first sale!"
                         delay={0.05}
                     />
