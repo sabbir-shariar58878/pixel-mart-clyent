@@ -6,13 +6,12 @@
 
 ## 🌐 Project Links
 
-| Resource | URL |
-|---|---|
-| **Live Website** | [pixel-mart-yiv8.vercel.app](https://pixel-mart-yiv8.vercel.app) |
-| **Backend API** | [pixel-mart-server.vercel.app](https://pixel-mart-server.vercel.app) |
-| **Client repo** | [github.com/tasmiachowdhury1/pixel-mart](https://github.com/tasmiachowdhury1/pixel-mart) |
-| **Server repo** | [github.com/tasmiachowdhury1/pixel-mart-server](https://github.com/tasmiachowdhury1/pixel-mart-server) |
-
+| **Resource**     | **URL** |
+| ---------------- | ------- |
+| **Live Website** | [pixel-mart1-client.vercel.app](https://pixel-mart1-client.vercel.app/) |
+| **Backend API**  | [pixelmart-opal.vercel.app](https://pixelmart-opal.vercel.app/) |
+| **Client repo**  | [github.com/sabbir-shariar58878/pixel-mart-clyent](https://github.com/sabbir-shariar58878/pixel-mart-clyent) |
+| **Server repo**  | [github.com/sabbir-shariar58878/pixel-mart-server](https://github.com/sabbir-shariar58878/pixel-mart-server) |
 ---
 
 ## ✨ Key Features
