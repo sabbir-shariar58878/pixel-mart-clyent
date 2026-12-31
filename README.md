@@ -6,7 +6,7 @@
 
 ## 🌐 Project Links
 
-| **Resource**     | **URL** |
+| **Resource**       | **URL** |
 | ---------------- | ------- |
 | **Live Website** | [pixel-mart1-client.vercel.app](https://pixel-mart1-client.vercel.app/) |
 | **Backend API**  | [pixelmart-opal.vercel.app](https://pixelmart-opal.vercel.app/) |
